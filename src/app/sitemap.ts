@@ -1,0 +1,6 @@
+import type { MetadataRoute } from "next";
+import { navigation } from "@/content/school";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return navigation.map((item) => ({ url: `https://mvmmelagaram.edu.in${item.href}`, lastModified: new Date(), changeFrequency: item.href === "/" ? "weekly" : "monthly", priority: item.href === "/" ? 1 : 0.8 }));
+}
